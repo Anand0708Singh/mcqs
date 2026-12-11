@@ -1,0 +1,338 @@
+  <!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>पादप हार्मोन एवं पादप प्रजनन — Live MCQ Quiz</title>
+<style>
+  :root {
+    --primary: #1e40af;
+    --primary-light: #dbeafe;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: var(--primary);
+    color: white;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  header h1 { font-size: 1.15rem; font-weight: 700; }
+  .header-meta { display: flex; gap: 16px; align-items: center; font-size: 0.95rem; }
+  .stopwatch {
+    background: rgba(255,255,255,0.18);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+  }
+  .badge-rule {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 20px;
+  }
+  @media (max-width: 850px) {
+    .container { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .q-text {
+    font-size: 1.08rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+    white-space: pre-line;
+  }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    text-align: left;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.15s;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .opt-btn:hover { border-color: var(--primary); background: #f1f5f9; }
+  .opt-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    font-weight: 600;
+  }
+  .nav-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  .btn-secondary { background: #e2e8f0; color: var(--text); }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-danger { background: var(--danger); color: white; }
+  .btn-clear { background: #fff; border: 1px solid var(--border); color: var(--muted); }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .p-btn {
+    padding: 8px 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  .p-btn.current { border: 2px solid var(--primary); }
+  .p-btn.answered { background: var(--primary); color: white; border-color: var(--primary); }
+  .result-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .stat-box {
+    padding: 16px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .stat-val { font-size: 1.6rem; font-weight: 800; }
+  .stat-lbl { font-size: 0.85rem; color: var(--muted); }
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .review-item.right { border-left: 5px solid var(--success); background: #f0fdf4; }
+  .review-item.wrong { border-left: 5px solid var(--danger); background: #fef2f2; }
+  .review-item.skipped { border-left: 5px solid #94a3b8; background: #f8fafc; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>पादप हार्मोन एवं पादप प्रजनन — Live MCQ Quiz</h1>
+  <div class="header-meta">
+    <span class="badge-rule">+1 सही | -1/3 (0.33) गलत</span>
+    <span class="stopwatch" id="stopwatch">⏱ 00:00:00</span>
+  </div>
+</header>
+
+<div id="quiz-view" class="container">
+  <div class="card">
+    <div class="q-header">
+      <span id="q-counter">प्रश्न 1 / 80</span>
+      <span>Live Exam Mode (No Practice)</span>
+    </div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options-box"></div>
+    <div class="nav-actions">
+      <div>
+        <button class="btn btn-secondary" onclick="prevQ()">⬅ पिछला</button>
+        <button class="btn btn-clear" onclick="clearAns()">Clear</button>
+      </div>
+      <div>
+        <button class="btn btn-primary" onclick="nextQ()">अगला ➡</button>
+        <button class="btn btn-danger" onclick="submitQuiz()">Submit Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:1rem; margin-bottom:6px;">Question Palette (80)</h3>
+    <p style="font-size:0.8rem; color:var(--muted);">नीला = उत्तर दिया गया | सफेद = शेष</p>
+    <div class="palette-grid" id="palette"></div>
+  </div>
+</div>
+
+<div id="result-view" class="hidden" style="max-width:950px; margin:24px auto; padding:0 16px;">
+  <div class="card">
+    <h2 style="color:var(--primary); margin-bottom:8px;">परीक्षा परिणाम (Quiz Result)</h2>
+    <p id="time-taken-msg" style="font-weight:600; color:var(--muted);"></p>
+    <div class="result-summary">
+      <div class="stat-box"><div class="stat-val" id="res-score" style="color:var(--primary);">0</div><div class="stat-lbl">कुल अंक (Final Score)</div></div>
+      <div class="stat-box" style="background:var(--success-bg);"><div class="stat-val" id="res-right" style="color:var(--success);">0</div><div class="stat-lbl">सही उत्तर (+1)</div></div>
+      <div class="stat-box" style="background:var(--danger-bg);"><div class="stat-val" id="res-wrong" style="color:var(--danger);">0</div><div class="stat-lbl">गलत उत्तर (-1/3)</div></div>
+      <div class="stat-box"><div class="stat-val" id="res-skip">0</div><div class="stat-lbl">छोड़े गए (0)</div></div>
+    </div>
+    <button class="btn btn-primary" onclick="location.reload()">पुनः परीक्षा दें (Restart Quiz)</button>
+  </div>
+
+  <h3 style="margin:24px 0 12px;">सभी प्रश्नों की समीक्षा (Answer Review)</h3>
+  <div id="review-list"></div>
+</div>
+
+<script>
+const QUESTIONS = [{"id": 1, "question": "पादप वृ\u0000\u0000 \u0000नयामक\u0000 के  संबंध म\u0000 \u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\n1. ऑ\u0000क्सन, \u0000जबरे\u0000लन और साइटोकाइ\u0000नन पौध\u0000 क\u0000 वृ\u0000द्ध को बढ़ावा देते ह\u0000।\n2. ए\u0000ब्स\u0000सक अम्ल मुख्य रूप से को\u0000शका \u0000वभाजन और को\u0000शका के  आकार म\u0000 वृ\u0000द्ध को बढ़ावा देता है।\n3. ए\u0000थलीन एक गैसीय पादप वृ\u0000द्ध \u0000नयामक है और मुख्य रूप से वृ\u0000द्ध को रोकता है।\nउपरोक्त म\u0000 से कौन-सा/से कथन सही है/ह\u0000?", "options": [{"key": "a", "text": "के वल 1 और 2"}, {"key": "b", "text": "के वल 1 और 3"}, {"key": "c", "text": "के वल 2 और 3"}, {"key": "d", "text": "1, 2 और 3"}], "answer": "b"}, {"id": 2, "question": "खेत म\u0000 खरपतवार को नष्ट करने के  \u0000लए पादप हाम\u0000न का उपयोग \u0000कया जाता है —", "options": [{"key": "a", "text": "आईबीए"}, {"key": "b", "text": "आईएए"}, {"key": "c", "text": "2,4-डी"}, {"key": "d", "text": "उपरोक्त म\u0000 से एक से अ\u0000धक"}, {"key": "e", "text": "उपरोक्त म\u0000 से कोई नह\u0000"}], "answer": "c"}, {"id": 3, "question": "शीष\u0000स्थ प्रभुत्व के  संबंध म\u0000 \u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\n1. शीष\u0000स्थ क\u0000लका पा\u0000\u0000 क\u0000लकाओं क\u0000 वृ\u0000द्ध को रोकती है।\n2. ऑ\u0000क्सन शीष\u0000स्थ प्रभुत्व म\u0000 शा\u0000मल होता है।\n3. शीष\u0000स्थ क\u0000लका को हटाने से पा\u0000\u0000 शाखाओं क\u0000 वृ\u0000द्ध बढ़ती है।\nकौन-से कथन सही ह\u0000?", "options": [{"key": "a", "text": "के वल 1"}, {"key": "b", "text": "के वल 1 और 2"}, {"key": "c", "text": "के वल 2 और 3"}, {"key": "d", "text": "1, 2 और 3\nपादप हाम\u0000न एवं पादप प्रजनन — प्रश्न संग्रह Page  1 of  17"}], "answer": "d"}, {"id": 4, "question": "बो\u0000ल्ट\u0000ग के  संबंध म\u0000 \u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\n1. बो\u0000ल्ट\u0000ग फू ल आने से पहले अंतगा\u0000ठ\u0000 के  तेजी से लंबे होने क\u0000 प्र\u0000\u0000या है।\n2. \u0000जबरे\u0000लन बो\u0000ल्ट\u0000ग को बढ़ावा देते ह\u0000।\n3. बो\u0000ल्ट\u0000ग चुकं दर और प\u0000ागोभी जैसे पौध\u0000 म\u0000 होती है।\nकौन-से कथन सही ह\u0000?", "options": [{"key": "a", "text": "के वल 1 और 2"}, {"key": "b", "text": "के वल 2 और 3"}, {"key": "c", "text": "के वल 1 और 3"}, {"key": "d", "text": "1, 2 और 3"}], "answer": "d"}, {"id": 5, "question": "साइटोकाइ\u0000नन के  संबंध म\u0000 \u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\n1. साइटोकाइ\u0000नन को\u0000शका \u0000वभाजन को बढ़ावा देते ह\u0000।\n2. \u0000जए\u0000टन एक प्राकृ \u0000तक रूप से पाया जाने वाला साइटोकाइ\u0000नन है।\n3. काइने\u0000टन पौध\u0000 म\u0000 प्राकृ \u0000तक रूप से पाया जाता है।\nउपरोक्त म\u0000 से कौन-सा/से कथन सही है/ह\u0000?", "options": [{"key": "a", "text": "के वल 1"}, {"key": "b", "text": "के वल 1 और 2"}, {"key": "c", "text": "के वल 2 और 3"}, {"key": "d", "text": "1, 2 और 3"}], "answer": "b"}, {"id": 6, "question": "ए\u0000\u0000स\u0000सक अम्ल के  संबंध म\u0000 \u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\n1. ए\u0000ब्स\u0000सक अम्ल बीज\u0000 म\u0000 सुप्तावस्था उत्पन्न करता है।\n2. सुप्तावस्था बीज\u0000 को सूखने क\u0000 \u0000स्थ\u0000त सहन करने म\u0000 सहायता करती है।\n3. ए\u0000ब्स\u0000सक अम्ल मुख्य रूप से वृ\u0000द्ध को बढ़ावा देने वाला हाम\u0000न है।\nकौन-से कथन सही ह\u0000?", "options": [{"key": "a", "text": "के वल 1"}, {"key": "b", "text": "के वल 1 और 2"}, {"key": "c", "text": "के वल 2 और 3"}, {"key": "d", "text": "1, 2 और 3"}], "answer": "b"}, {"id": 7, "question": "ए\u0000थलीन के  संबंध म\u0000 \u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\n1. ए\u0000थलीन एक गैसीय पादप वृ\u0000द्ध \u0000नयामक है।\n2. ए\u0000थलीन बीज और क\u0000लका क\u0000 सुप्तावस्था को समाप्त कर सकता है।\n3. ए\u0000थलीन आलू के  कं द\u0000 म\u0000 अंकु रण को बढ़ावा देता है।\nकौन-से कथन सही ह\u0000?\nपादप हाम\u0000न एवं पादप प्रजनन — प्रश्न संग्रह Page  2 of  17", "options": [{"key": "a", "text": "के वल 1 और 2"}, {"key": "b", "text": "के वल 2 और 3"}, {"key": "c", "text": "के वल 1 और 3"}, {"key": "d", "text": "1, 2 और 3"}], "answer": "d"}, {"id": 8, "question": "\u0000नम्न\u0000ल\u0000खत म\u0000 से कौन-सा पादप हॉम\u0000न नह\u0000 है?", "options": [{"key": "a", "text": "साइटो\u0000क\u0000नन"}, {"key": "b", "text": "ए\u0000थलीन"}, {"key": "c", "text": "इंसु\u0000लन"}, {"key": "d", "text": "\u0000गब्बेरे\u0000लन"}], "answer": "c"}, {"id": 9, "question": "सूखा स\u0000हष्णुता से संबं\u0000धत हाम\u0000न?", "options": [{"key": "a", "text": "ए\u0000ब्स\u0000सक ए\u0000सड"}, {"key": "b", "text": "\u0000गब्बेरे\u0000लन"}, {"key": "c", "text": "आईएए"}, {"key": "d", "text": "साइटो\u0000क\u0000नन"}], "answer": "a"}, {"id": 10, "question": "फल पकने के  \u0000लए \u0000जम्मेदार फाइटोहोम\u0000न —", "options": [{"key": "a", "text": "साइटो\u0000क\u0000नन"}, {"key": "b", "text": "ए\u0000ब्स\u0000सक ए\u0000सड"}, {"key": "c", "text": "ए\u0000थलीन"}, {"key": "d", "text": "उपरोक्त म\u0000 से कोई नह\u0000"}], "answer": "c"}, {"id": 11, "question": "कृ \u0000\u0000म फल पकाने के  \u0000लए प्रयुक्त गैस —", "options": [{"key": "a", "text": "एथेन"}, {"key": "b", "text": "ए\u0000स\u0000टलीन"}, {"key": "c", "text": "CO 2"}, {"key": "d", "text": "ऑक्सीटो\u0000सन"}], "answer": "b"}, {"id": 12, "question": "ना\u0000रयल पानी म\u0000 होता है —", "options": [{"key": "a", "text": "आबा"}, {"key": "b", "text": "औ\u0000क्सन"}, {"key": "c", "text": "साइटो\u0000क\u0000नन"}, {"key": "d", "text": "उपरोक्त म\u0000 से कोई नह\u0000\nपादप हाम\u0000न एवं पादप प्रजनन — प्रश्न संग्रह Page  3 of  17"}], "answer": "c"}, {"id": 13, "question": "शीष\u0000 प्रभुत्व के  प्रभाव को \u0000नम्न\u0000ल\u0000खत म\u0000 से \u0000कस हाम\u0000न \u0000ारा दूर \u0000कया जा सकता है:", "options": [{"key": "a", "text": "आईएए"}, {"key": "b", "text": "ईथीलीन"}, {"key": "c", "text": "\u0000गबरे\u0000लन"}, {"key": "d", "text": "उपरोक्त म\u0000 से कोई नह\u0000"}], "answer": "d"}, {"id": 14, "question": "इंडोल-3-ए\u0000स\u0000टक ए\u0000सड ________ वग\u0000 का सबसे \u0000ात और प्राकृ \u0000तक रूप से पाया जाने वाला पादप हाम\u0000न है।", "options": [{"key": "a", "text": "\u0000गबरे\u0000लन"}, {"key": "b", "text": "ऑ\u0000क्सन"}, {"key": "c", "text": "ए\u0000थलीन"}, {"key": "d", "text": "उपरोक्त म\u0000 से एक से अ\u0000धक"}], "answer": "b"}, {"id": 15, "question": "एक \u0000वशेष पादप अम्ल \u0000ुअरीज म\u0000 मा\u0000ल्ट\u0000ग को बढ़ावा देता है। उनम\u0000 से यह कौन सा है?", "options": [{"key": "a", "text": "\u0000जबरे\u0000लक ए\u0000सड"}, {"key": "b", "text": "काइने\u0000टन"}, {"key": "c", "text": "ईथीलीन"}, {"key": "d", "text": "ABA"}], "answer": "a"}, {"id": 16, "question": "________ क\u0000 उप\u0000स्थ\u0000त के  कारण, ना\u0000रयल के  दूध से को\u0000शका \u0000वभाजन को अत्य\u0000धक बढ़ावा \u0000मलता है।", "options": [{"key": "a", "text": "औ\u0000क्सन"}, {"key": "b", "text": "\u0000गबरे\u0000लन"}, {"key": "c", "text": "साइटो\u0000क\u0000नन"}, {"key": "d", "text": "उपरोक्त म\u0000 से कोई नह\u0000"}], "answer": "o"}, {"id": 17, "question": "गन्ने म\u0000 चीनी का उत्पादन बढ़ाने के  \u0000लए इनका \u0000छड़काव \u0000कया जाता है —", "options": [{"key": "a", "text": "आईएए"}, {"key": "b", "text": "साइटो\u0000क\u0000नन"}, {"key": "c", "text": "\u0000गबरे\u0000लन"}, {"key": "d", "text": "उपरोक्त म\u0000 से कोई नह\u0000"}], "answer": "c"}, {"id": 18, "question": "एबीए प्र\u0000तकू ल काय\u0000 करता है —", "options": [{"key": "a", "text": "ईथीलीन"}, {"key": "b", "text": "साइटो\u0000क\u0000नन"}, {"key": "c", "text": "\u0000जबर\u0000लक अम्ल"}, {"key": "d", "text": "उपरोक्त म\u0000 से एक से अ\u0000धक"}, {"key": "e", "text": "उपरोक्त म\u0000 से कोई नह\u0000\nपादप हाम\u0000न एवं पादप प्रजनन — प्रश्न संग्रह Page  4 of  17"}], "answer": "c"}, {"id": 19, "question": "चावल के  फू \u0000लश सीड\u0000ल\u0000ग रोग/बके न ने हाम\u0000न क\u0000 खोज म\u0000 मदद क\u0000 —", "options": [{"key": "a", "text": "\u0000गबरे\u0000लन"}, {"key": "b", "text": "आईएए"}, {"key": "c", "text": "साइटो\u0000क\u0000नन"}, {"key": "d", "text": "उपरोक्त म\u0000 से एक से अ\u0000धक"}, {"key": "e", "text": "उपरोक्त म\u0000 से कोई नह\u0000"}], "answer": "a"}, {"id": 20, "question": "कौन-सा पादप हाम\u0000न को\u0000शका वृ\u0000\u0000 ( elongation ) को बढ़ाता है?", "options": [{"key": "a", "text": "साइटो\u0000क\u0000नन"}, {"key": "b", "text": "ऑ\u0000क्सन"}, {"key": "c", "text": "ए\u0000ब्स\u0000सक अम्ल"}, {"key": "d", "text": "ए\u0000थलीन"}], "answer": "b"}, {"id": 21, "question": "बकाने (मूख\u0000 पौध) रोग \u0000कस हाम\u0000न क\u0000 अ\u0000धकता से होता है?", "options": [{"key": "a", "text": "ऑ\u0000क्सन"}, {"key": "b", "text": "साइटो\u0000क\u0000नन"}, {"key": "c", "text": "\u0000गब्बरे\u0000लन"}, {"key": "d", "text": "एबीए"}], "answer": "c"}, {"id": 22, "question": "पौध\u0000 म\u0000 वृ\u0000ावस्था को देर से लाने वाला हाम\u0000न है —", "options": [{"key": "a", "text": "ऑ\u0000क्सन"}, {"key": "b", "text": "साइटो\u0000क\u0000नन"}, {"key": "c", "text": "ए\u0000थलीन"}, {"key": "d", "text": "ए\u0000ब्स\u0000सक अम्ल"}], "answer": "b"}, {"id": 23, "question": "जल क\u0000 कमी म\u0000 रंध्र बंद कराने वाला हाम\u0000न है —", "options": [{"key": "a", "text": "ऑ\u0000क्सन"}, {"key": "b", "text": "ए\u0000थलीन"}, {"key": "c", "text": "ए\u0000ब्स\u0000सक अम्ल"}, {"key": "d", "text": "साइटो\u0000क\u0000नन"}], "answer": "c"}, {"id": 24, "question": "ए\u0000पकल डॉ\u0000मन\u0000स कम करके  पा\u0000\u0000 कली वृ\u0000\u0000 बढ़ाने वाला हाम\u0000न है —", "options": [{"key": "a", "text": "ऑ\u0000क्सन"}, {"key": "b", "text": "\u0000गब्बरे\u0000लन"}, {"key": "c", "text": "साइटो\u0000क\u0000नन"}, {"key": "d", "text": "ए\u0000थलीन\nपादप हाम\u0000न एवं पादप प्रजनन — प्रश्न संग्रह Page  5 of  17"}], "answer": "c"}, {"id": 25, "question": "ए\u0000पकल डॉ\u0000मन\u0000स मुख्यतः \u0000कस हाम\u0000न के  कारण होती है?", "options": [{"key": "a", "text": "ऑ\u0000क्सन"}, {"key": "b", "text": "साइटो\u0000क\u0000नन"}, {"key": "c", "text": "ए\u0000थलीन"}, {"key": "d", "text": "एबीए"}], "answer": "a"}, {"id": 26, "question": "पादप\u0000 म\u0000 का\u0000यक प्रवध\u0000न के  संदभ\u0000 म\u0000 \u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\n1. \u0000ायो\u0000फल्लम (पत्थरच\u0000ा) म\u0000 का\u0000यक प्रवध\u0000न प\u0000\u0000य\u0000 के  \u0000कनार\u0000 पर पाई जाने वाली अपस्था\u0000नक क\u0000लकाओं \u0000ारा होता है।\n2. आलू क\u0000 'आंख' एक रूपांत\u0000रत जड़ क\u0000 गाँठ है \u0000जसका उपयोग का\u0000यक जनन के  \u0000लए \u0000कया जाता है।\nउपयु\u0000क्त कथन\u0000 म\u0000 से कौन-सा/से सही है/ह\u0000?", "options": [{"key": "a", "text": "के वल 1"}, {"key": "b", "text": "के वल 2"}, {"key": "c", "text": "1 और 2 दोन\u0000"}, {"key": "d", "text": "न तो 1, न ही 2"}], "answer": "a"}, {"id": 27, "question": "\u0000नम्न \u0000ेणी के  पौध\u0000 म\u0000 अल\u0000\u0000गक जनन क\u0000 \u0000व\u0000धय\u0000 के  बारे म\u0000 \u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\n1. स्पाइरोगायरा म\u0000 खंडन \u0000ारा नया जीव तब बनता है जब तंतु छोटे-छोटे टुकड़\u0000 म\u0000 टूट जाता है।\n2. राइजोपस म\u0000 बीजाणु \u0000नमा\u0000ण बीजाणुधानी नामक \u0000वशेष संरचनाओं के  अंदर होता है।\nउपयु\u0000क्त कथन\u0000 म\u0000 से कौन-सा/से सही है/ह\u0000?", "options": [{"key": "a", "text": "के वल 1"}, {"key": "b", "text": "के वल 2"}, {"key": "c", "text": "1 और 2 दोन\u0000"}, {"key": "d", "text": "न तो 1, न ही 2"}], "answer": "c"}, {"id": 28, "question": "पुष्प के  च\u0000\u0000 के  संबंध म\u0000 \u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\n1. बाह्यदलपुंज और दलपुंज पुष्प के  सहायक अंग ह\u0000।\n2. पुमंग और जायांग आवश्यक जनन अंग ह\u0000 क्य\u0000\u0000क ये सीधे नर और मादा युग्मक उत्पन्न करते ह\u0000।\nउपयु\u0000क्त कथन\u0000 म\u0000 से कौन-सा/से सही है/ह\u0000?", "options": [{"key": "a", "text": "के वल 1"}, {"key": "b", "text": "के वल 2"}, {"key": "c", "text": "1 और 2 दोन\u0000"}, {"key": "d", "text": "न तो 1, न ही 2\nपादप हाम\u0000न एवं पादप प्रजनन — प्रश्न संग्रह Page  6 of  17"}], "answer": "c"}, {"id": 29, "question": "\u0000नम्न\u0000ल\u0000खत म\u0000 से कौन सा उभय\u0000ल\u0000गी पौधा नह\u0000 है?", "options": [{"key": "a", "text": "पपीता"}, {"key": "b", "text": "तरबूज"}, {"key": "c", "text": "सफे द शहतूत"}, {"key": "d", "text": "उपरोक्त म\u0000 से एक से अ\u0000धक"}, {"key": "e", "text": "उपरोक्त म\u0000 से कोई नह\u0000"}], "answer": "d"}, {"id": 30, "question": "\u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\nकथन I : स्वयुग्मन एक ही पुष्प के  परागकोष से परागकण\u0000 का उसी पुष्प के  व\u0000त\u0000काग्र पर स्थानांतरण है।\nकथन II : सजातपुष्पी परागण काया\u0000त्मक रूप से पर-परागण है \u0000जसम\u0000 परागण कारक शा\u0000मल होता है, ले\u0000कन आनुवं\u0000शक रूप से\nयह स्वयुग्मन के  समान होता है।", "options": [{"key": "a", "text": "कथन I  और कथन II  दोन\u0000 सही ह\u0000।"}, {"key": "b", "text": "कथन I  और कथन II  दोन\u0000 गलत ह\u0000।"}, {"key": "c", "text": "कथन I  सही है ले\u0000कन कथन II  गलत है।"}, {"key": "d", "text": "कथन I  गलत है ले\u0000कन कथन II  सही है।"}], "answer": "a"}, {"id": 31, "question": "\u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\nकथन I : पर-\u0000नषेचन ही एकमात्र ऐसा परागण प्रकार है जो व\u0000त\u0000काग्र पर आनुवं\u0000शक रूप से \u0000भन्न प्रकार के  परागकण लाता है।\nकथन II : अ\u0000धकांश पुष्पी पौधे परागण के  \u0000लए हवा और पानी जैसे अजै\u0000वक कारक\u0000 का उपयोग करते ह\u0000।", "options": [{"key": "a", "text": "कथन I  और कथन II  दोन\u0000 सही ह\u0000।"}, {"key": "b", "text": "कथन I  और कथन II  दोन\u0000 गलत ह\u0000।"}, {"key": "c", "text": "कथन I  सही है ले\u0000कन कथन II  गलत है।"}, {"key": "d", "text": "कथन I  गलत है ले\u0000कन कथन II  सही है।"}], "answer": "c"}, {"id": 32, "question": "\u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\nकथन I : वायु-परा\u0000गत पुष्प\u0000 म\u0000 परागकण\u0000 को आक\u0000ष\u0000त करने के  \u0000लए आमतौर पर पंखु\u0000ड़याँ बड़ी, रंगीन और सुगं\u0000धत होती ह\u0000।\nकथन II : Vallisneria  जैसे जल-परा\u0000गत पौधे भारी और \u0000चप\u0000चपे परागकण उत्पन्न करते ह\u0000 जो जल \u0000नकाय के  प\u0000दे म\u0000 डूब जाते ह\u0000।", "options": [{"key": "a", "text": "कथन I  और कथन II  दोन\u0000 सही ह\u0000।"}, {"key": "b", "text": "कथन I  और कथन II  दोन\u0000 गलत ह\u0000।"}, {"key": "c", "text": "कथन I  सही है ले\u0000कन कथन II  गलत है।"}, {"key": "d", "text": "कथन I  गलत है ले\u0000कन कथन II  सही है।\nपादप हाम\u0000न एवं पादप प्रजनन — प्रश्न संग्रह Page  7 of  17"}], "answer": "b"}, {"id": 33, "question": "वायु-परागण के  संदभ\u0000 म\u0000 \u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\n1. वायु-परा\u0000गत पुष्प बड़ी मात्रा म\u0000 हल्के  और अ-\u0000चप\u0000चपे परागकण उत्पन्न करते ह\u0000।\n2. उनम\u0000 आमतौर पर अ\u0000\u0000 तरह से खुले पुंके सर और बड़े, पंखदार व\u0000त\u0000काग्र होते ह\u0000 ता\u0000क हवा म\u0000 तैरते परागकण आसानी से फं स\nसक\u0000 ।\nउपयु\u0000क्त कथन\u0000 म\u0000 से कौन-सा/से सही है/ह\u0000?", "options": [{"key": "a", "text": "के वल 1"}, {"key": "b", "text": "के वल 2"}, {"key": "c", "text": "1 और 2 दोन\u0000"}, {"key": "d", "text": "न तो 1, न ही 2"}], "answer": "c"}, {"id": 34, "question": "\u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\nकथन I : मदार और ड\u0000डे\u0000लयन जैसे पौध\u0000 के  बीज\u0000 म\u0000 बाल\u0000 के  गु\u0000े होते ह\u0000 जो हवा \u0000ारा प्रक\u0000ण\u0000न म\u0000 मदद करते ह\u0000।\nकथन II : हवा \u0000ारा प्रक\u0000\u0000ण\u0000त होने वाले बीज आमतौर पर भारी और गूदेदार होते ह\u0000 ता\u0000क वे हवा के  झ\u0000क\u0000 को आसानी से पकड़\nसक\u0000 ।", "options": [{"key": "a", "text": "कथन I  और कथन II  दोन\u0000 सही ह\u0000।"}, {"key": "b", "text": "कथन I  और कथन II  दोन\u0000 गलत ह\u0000।"}, {"key": "c", "text": "कथन I  सही है ले\u0000कन कथन II  गलत है।"}, {"key": "d", "text": "कथन I  गलत है ले\u0000कन कथन II  सही है।"}], "answer": "c"}, {"id": 35, "question": "\u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\nकथन I : ना\u0000रयल के  बीज\u0000 म\u0000 एक स्पंजी और रेशेदार बाहरी आवरण होता है जो उन्ह\u0000 प्रक\u0000ण\u0000न के  \u0000लए पानी म\u0000 तैरने योग्य बनाता\nहै।\nकथन II : जल \u0000ारा प्रक\u0000ण\u0000न आमतौर पर जलीय पौध\u0000 या जल \u0000नकाय\u0000 के  पास उगने वाले पौध\u0000 म\u0000 देखा जाता है।", "options": [{"key": "a", "text": "कथन I  और कथन II  दोन\u0000 सही ह\u0000।"}, {"key": "b", "text": "कथन I  और कथन II  दोन\u0000 गलत ह\u0000।"}, {"key": "c", "text": "कथन I  सही है ले\u0000कन कथन II  गलत है।"}, {"key": "d", "text": "कथन I  गलत है ले\u0000कन कथन II  सही है।"}], "answer": "a"}, {"id": 36, "question": "\u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\nकथन I : जे\u0000\u0000यम और यूरेना के  बीज\u0000 म\u0000 कांटेदार हुक होते ह\u0000 जो जानवर\u0000 के  बाल\u0000 या मनुष्य\u0000 के  कपड़\u0000 से \u0000चपक जाते ह\u0000।\nकथन II : जानवर\u0000 \u0000ारा प्रक\u0000\u0000ण\u0000त होने वाले बीज हमेशा नरम होते ह\u0000 और जानवर के  पाचन तंत्र \u0000ारा पूरी तरह से पच जाते ह\u0000।\nपादप हाम\u0000न एवं पादप प्रजनन — प्रश्न संग्रह Page  8 of  17", "options": [{"key": "a", "text": "कथन I  और कथन II  दोन\u0000 सही ह\u0000।"}, {"key": "b", "text": "कथन I  और कथन II  दोन\u0000 गलत ह\u0000।"}, {"key": "c", "text": "कथन I  सही है ले\u0000कन कथन II  गलत है।"}, {"key": "d", "text": "कथन I  गलत है ले\u0000कन कथन II  सही है।"}], "answer": "c"}, {"id": 37, "question": "सहजन और मेपल के  बीज हवा \u0000ारा लंबी दूरी तक ले जाए जाते ह\u0000 क्य\u0000\u0000क उनम\u0000 यह गुण होता है —", "options": [{"key": "a", "text": "पंख वाले बीज"}, {"key": "b", "text": "बड़े और बाल\u0000 वाले बीज"}, {"key": "c", "text": "लंबे और \u0000कनार\u0000 वाले फल"}, {"key": "d", "text": "उपरोक्त म\u0000 से एक से अ\u0000धक"}, {"key": "e", "text": "उपरोक्त म\u0000 से कोई नह\u0000"}], "answer": "a"}, {"id": 38, "question": "कु छ बीज जानवर\u0000 \u0000ारा प्रक\u0000\u0000ण\u0000त होते ह\u0000, \u0000वशेष रूप से कांट\u0000 वाले कांटेदार बीज जो जानवर\u0000 के  शरीर से जुड़\nजाते ह\u0000 और दूर स्थान\u0000 तक ले जाए जाते ह\u0000। उदाहरण है/ह\u0000 —", "options": [{"key": "a", "text": "ज़े\u0000\u0000यम"}, {"key": "b", "text": "यूरेना"}, {"key": "c", "text": "ना\u0000रयल"}, {"key": "d", "text": "उपरोक्त म\u0000 से एक से अ\u0000धक"}, {"key": "e", "text": "इनमे से कोई भी नह\u0000"}], "answer": "d"}, {"id": 39, "question": "आलू के  पौधे क\u0000 'आँख' क्या होती है?", "options": [{"key": "a", "text": "जड़ \u0000कसी भी पौधे क\u0000 होती है।"}, {"key": "b", "text": "कली एक फू ल है।"}, {"key": "c", "text": "कली \u0000ायो\u0000फलम प\u0000ी क\u0000 है।"}, {"key": "d", "text": "उपरोक्त म\u0000 से एक से अ\u0000धक"}, {"key": "e", "text": "उपरोक्त म\u0000 से कोई नह\u0000"}], "answer": "e"}, {"id": 40, "question": "\u0000व\u0000भन्न फू ल\u0000 के  अंडाशय हो सकते ह\u0000 —", "options": [{"key": "a", "text": "के वल एक बीजांड"}, {"key": "b", "text": "कई अंडाणु"}, {"key": "c", "text": "एक से अनेक अंडाणु"}, {"key": "d", "text": "उपरोक्त म\u0000 से एक से अ\u0000धक"}, {"key": "e", "text": "उपरोक्त म\u0000 से कोई नह\u0000\nपादप हाम\u0000न एवं पादप प्रजनन — प्रश्न संग्रह Page  9 of  17"}], "answer": "c"}, {"id": 41, "question": "पौध\u0000 म\u0000 ल\u0000\u0000गक प्रजनन के  \u0000लए \u0000नम्न\u0000ल\u0000खत म\u0000 से कौन सा/से कथन सत्य है/ह\u0000?\n1. पौधे बीज से प्राप्त होते ह\u0000।\n2. दो पौधे हमेशा आवश्यक होते ह\u0000।\n3. परागण के  बाद ही \u0000नषेचन हो सकता है।\n4. के वल क\u0000ट ही परागण के  कारक ह\u0000।\nनीचे \u0000दए गए \u0000वकल्प\u0000 म\u0000 से चुन\u0000:", "options": [{"key": "a", "text": "( i ) और"}, {"key": "iii", "text": "("}, {"key": "b", "text": "( i ) के वल"}, {"key": "c", "text": "( ii ) और"}, {"key": "iii", "text": "("}, {"key": "d", "text": "उपरोक्त म\u0000 से एक से अ\u0000धक"}, {"key": "e", "text": "उपरोक्त म\u0000 से कोई नह\u0000"}], "answer": "a"}, {"id": 42, "question": "परागण से तात्पय\u0000 है —", "options": [{"key": "a", "text": "परागकोश से अंडाशय तक पराग का स्थानांतरण।"}, {"key": "b", "text": "नर युग्मक\u0000 का परागकोश से व\u0000त\u0000काग्र तक स्थानांतरण।"}, {"key": "c", "text": "परागकोश से कलंक/व\u0000त\u0000काग्र तक पराग का स्थानांतरण।"}, {"key": "d", "text": "उपरोक्त म\u0000 से एक से अ\u0000धक"}, {"key": "e", "text": "उपरोक्त म\u0000 से कोई नह\u0000"}], "answer": "c"}, {"id": 43, "question": "बड़ी पंखदार व\u0000त\u0000काग्र दशा\u0000ता है:", "options": [{"key": "a", "text": "Insect  pollination  (क\u0000ट परागण)"}, {"key": "b", "text": "Water  pollination  (जल परागण)"}, {"key": "c", "text": "Wind  pollination  (वायु परागण)"}, {"key": "d", "text": "Self  pollination  (स्वपरागण)"}], "answer": "c"}, {"id": 44, "question": "स्वपरागण का लाभ है:", "options": [{"key": "a", "text": "Variation  (\u0000व\u0000वधता)"}, {"key": "b", "text": "Hybrid  vigor  (संकर ओज)"}, {"key": "c", "text": "Maintains  purity  of  race  (नस्ल/प्रजा\u0000त क\u0000 शुद्धता बनाए रखता है)"}, {"key": "d", "text": "New  species  (नई प्रजा\u0000त)"}], "answer": "c"}, {"id": 45, "question": "जल परागण वाला पौधा है:", "options": [{"key": "a", "text": "Sunflower  (सूरजमुखी)"}, {"key": "b", "text": "Vallisneria  (वै\u0000लसने\u0000रया)"}, {"key": "c", "text": "Pea  (मटर)"}, {"key": "d", "text": "Maize  (मक्का)\nपादप हाम\u0000न एवं पादप प्रजनन — प्रश्न संग्रह Page  10 of  17"}], "answer": "b"}, {"id": 46, "question": "हाइ\u0000ो\u0000फली है:", "options": [{"key": "a", "text": "Wind  (वायु)"}, {"key": "b", "text": "Insects  (क\u0000ट)"}, {"key": "c", "text": "Water  (जल)"}, {"key": "d", "text": "Birds  (प\u0000ी)"}], "answer": "c"}, {"id": 47, "question": "मक्का परा\u0000गत होता है:", "options": [{"key": "a", "text": "Insects  (क\u0000ट)"}, {"key": "b", "text": "Wind  (वायु)"}, {"key": "c", "text": "Water  (जल)"}, {"key": "d", "text": "Birds  (प\u0000ी)"}], "answer": "b"}, {"id": 48, "question": "क\u0000ट परा\u0000गत फू ल होते ह\u0000:", "options": [{"key": "a", "text": "Dull  color  (फ\u0000का रंग)"}, {"key": "b", "text": "Fragrance  and  nectar  (सुगंध और मकरंद)"}, {"key": "c", "text": "No  petals  (पंखु\u0000ड़याँ नह\u0000)"}, {"key": "d", "text": "Light  pollen  (हल्के  पराग)"}], "answer": "b"}, {"id": 49, "question": "वायु परा\u0000गत फू ल\u0000 म\u0000 होते ह\u0000:", "options": [{"key": "a", "text": "Bright  petals  (चमक\u0000ली पंखु\u0000ड़याँ)"}, {"key": "b", "text": "Nectar  (मकरंद)"}, {"key": "c", "text": "Light  pollen  (हल्के  पराग)"}, {"key": "d", "text": "All  of  the  above  (उपरोक्त सभी)"}], "answer": "c"}, {"id": 50, "question": "परपरागण बढ़ाता है:", "options": [{"key": "a", "text": "Purity  (शुद्धता)"}, {"key": "b", "text": "Uniformity  (एकरूपता)"}, {"key": "c", "text": "Genetic  variation  (आनुवं\u0000शक \u0000व\u0000वधता)"}, {"key": "d", "text": "Cloning  (क्लो\u0000न\u0000ग)"}], "answer": "c"}, {"id": 51, "question": "स्वपरागण होता है:", "options": [{"key": "a", "text": "Papaya  (पपीता)"}, {"key": "b", "text": "Maize  (मक्का)"}, {"key": "c", "text": "Pea  (मटर)"}, {"key": "d", "text": "Date  palm  (खजूर)\nपादप हाम\u0000न एवं पादप प्रजनन — प्रश्न संग्रह Page  11 of  17"}], "answer": "c"}, {"id": 52, "question": "पराग का स्थानांतरण कहलाता है:", "options": [{"key": "a", "text": "Fertilization  (\u0000नषेचन)"}, {"key": "b", "text": "Pollination  (परागण)"}, {"key": "c", "text": "Germination  (अंकु रण)"}, {"key": "d", "text": "Reproduction  (प्रजनन)"}], "answer": "b"}, {"id": 53, "question": "\u0000चप\u0000चपे फल प्रसार करते ह\u0000:", "options": [{"key": "a", "text": "Wind  (वायु)"}, {"key": "b", "text": "Water  (जल)"}, {"key": "c", "text": "Animals  (जानवर)"}, {"key": "d", "text": "Gravity  (गुरुत्वाकष\u0000ण)"}], "answer": "c"}, {"id": 54, "question": "पंखदार बीज अनुकू लन ह\u0000:", "options": [{"key": "a", "text": "Water  (जल)"}, {"key": "b", "text": "Animals  (जानवर)"}, {"key": "c", "text": "Wind  (वायु)"}, {"key": "d", "text": "Gravity  (गुरुत्वाकष\u0000ण)"}], "answer": "c"}, {"id": 55, "question": "जै\u0000थयम फै लता है:", "options": [{"key": "a", "text": "Wind  (वायु)"}, {"key": "b", "text": "Water  (जल)"}, {"key": "c", "text": "Animals  ( hooks ) (जानवर / हुक)"}, {"key": "d", "text": "Gravity  (गुरुत्वाकष\u0000ण)"}], "answer": "c"}, {"id": 56, "question": "कलीकरण से जनन करता है:", "options": [{"key": "a", "text": "Hydra  (हाइ\u0000ा)"}, {"key": "b", "text": "Planaria  (प्लेने\u0000रया)"}, {"key": "c", "text": "Earthworm  (क\u0000 चुआ)"}, {"key": "d", "text": "Frog  (म\u0000ढक)"}], "answer": "a"}, {"id": 57, "question": "अल\u0000\u0000गक जनन उत्पन्न करता है:", "options": [{"key": "a", "text": "Gametes  (युग्मक)"}, {"key": "b", "text": "Spores  (बीजाणु)"}, {"key": "c", "text": "Clones  (क्लोन)"}, {"key": "d", "text": "Hybrids  (संकर)\nपादप हाम\u0000न एवं पादप प्रजनन — प्रश्न संग्रह Page  12 of  17"}], "answer": "c"}, {"id": 58, "question": "खंडन पाया जाता है:", "options": [{"key": "a", "text": "Yeast  (यीस्ट)"}, {"key": "b", "text": "Spirogyra  (स्पाइरोगाइरा)"}, {"key": "c", "text": "Amoeba  (अमीबा)"}, {"key": "d", "text": "Hydra  (हाइ\u0000ा)"}], "answer": "b"}, {"id": 59, "question": "यीस्ट म\u0000 अल\u0000\u0000गक जनन होता है:", "options": [{"key": "a", "text": "Binary  fission  (\u0000\u0000खंडन)"}, {"key": "b", "text": "Budding  (मुकु लन)"}, {"key": "c", "text": "Fragmentation  (खंडन)"}, {"key": "d", "text": "Sporulation  (बीजाणुजनन)"}], "answer": "b"}, {"id": 60, "question": "\u0000ायो\u0000फलम जनन करता है:", "options": [{"key": "a", "text": "Stem  (तना)"}, {"key": "b", "text": "Root  (जड़)"}, {"key": "c", "text": "Leaf  buds  (प\u0000ी क\u0000 क\u0000लकाएँ)"}, {"key": "d", "text": "Flowers  (फू ल)"}], "answer": "c"}, {"id": 61, "question": "वनस्प\u0000तक जनन सु\u0000न\u0000\u0000त करता है:", "options": [{"key": "a", "text": "Genetic  variation  (आनुवं\u0000शक \u0000व\u0000वधता)"}, {"key": "b", "text": "Mutation  (उत्प\u0000रवत\u0000न)"}, {"key": "c", "text": "Rapid  multiplication  (तीव्र गुणन)"}, {"key": "d", "text": "Hybridization  (संकरण)"}], "answer": "c"}, {"id": 62, "question": "एक ही फू ल के  परागकोष से उसी फू ल के  व\u0000त\u0000काग्र तक परागकण\u0000 का स्थानांतरण कहलाता है:", "options": [{"key": "a", "text": "पर-परागण"}, {"key": "b", "text": "स्व-परागण"}, {"key": "c", "text": "\u0000नषेचन"}, {"key": "d", "text": "बीज प्रसार"}], "answer": "b"}, {"id": 63, "question": "\u0000नम्न\u0000ल\u0000खत म\u0000 से कौन परागण म\u0000 सहायक है?", "options": [{"key": "a", "text": "वायु"}, {"key": "b", "text": "जल"}, {"key": "c", "text": "क\u0000ट"}, {"key": "d", "text": "ये सभी\nपादप हाम\u0000न एवं पादप प्रजनन — प्रश्न संग्रह Page  13 of  17"}], "answer": "d"}, {"id": 64, "question": "पर-परागण के  बारे म\u0000 कौन-सा कथन सही है?", "options": [{"key": "a", "text": "एक ही फू ल म\u0000 होता है"}, {"key": "b", "text": "एक ही प्रजा\u0000त के  अलग-अलग पौध\u0000 के  फू ल\u0000 के  बीच होता है"}, {"key": "c", "text": "परागण कारक\u0000 क\u0000 आवश्यकता नह\u0000 होती"}, {"key": "d", "text": "आनुवं\u0000शक रूप से समान संतान उत्पन्न करता है"}], "answer": "b"}, {"id": 65, "question": "वायु-परागण म\u0000 कौन-सी \u0000वशेषता सहायक होती है?", "options": [{"key": "a", "text": "चमक\u0000ले रंग क\u0000 पंखु\u0000ड़याँ"}, {"key": "b", "text": "भारी व \u0000चप\u0000चपे परागकण"}, {"key": "c", "text": "हल्के  व शुष्क परागकण"}, {"key": "d", "text": "मकरंद क\u0000 उप\u0000स्थ\u0000त"}], "answer": "c"}, {"id": 66, "question": "क\u0000ट-परा\u0000गत फू ल\u0000 म\u0000 परागकण सामान्यतः होते ह\u0000:", "options": [{"key": "a", "text": "\u0000चकने व सूखे"}, {"key": "b", "text": "हल्के  व पंखदार"}, {"key": "c", "text": "\u0000चप\u0000चपे व काँटेदार"}, {"key": "d", "text": "बहुत छोटे व गैर-\u0000चप\u0000चपे"}], "answer": "c"}, {"id": 67, "question": "\u0000नम्न\u0000ल\u0000खत म\u0000 से कौन परागण का कारक नह\u0000 है?", "options": [{"key": "a", "text": "वायु"}, {"key": "b", "text": "जल"}, {"key": "c", "text": "बीज"}, {"key": "d", "text": "क\u0000ट"}], "answer": "c"}, {"id": 68, "question": "\u0000नम्न\u0000ल\u0000खत म\u0000 से कौन-सा युग्म सही सुमे\u0000लत है?", "options": [{"key": "a", "text": "जल-परागण – कपास"}, {"key": "b", "text": "वायु-परागण – मक्का"}, {"key": "c", "text": "क\u0000ट-परागण – गे\u0000ँ"}, {"key": "d", "text": "स्व-परागण – आम"}], "answer": "b"}, {"id": 69, "question": "बीज\u0000 का प्रसार पौध\u0000 क\u0000 \u0000कस प्रकार सहायता करता है?", "options": [{"key": "a", "text": "प्र\u0000तस्पधा\u0000 बढ़ाकर"}, {"key": "b", "text": "भीड़भाड़ को रोककर"}, {"key": "c", "text": "बीज उत्पादन कम करके"}, {"key": "d", "text": "परागण रोककर\nपादप हाम\u0000न एवं पादप प्रजनन — प्रश्न संग्रह Page  14 of  17"}], "answer": "b"}, {"id": 70, "question": "\u0000नम्न\u0000ल\u0000खत म\u0000 से कौन-सा बीज वायु \u0000ारा फै लता है?", "options": [{"key": "a", "text": "ना\u0000रयल"}, {"key": "b", "text": "मटर"}, {"key": "c", "text": "कपास"}, {"key": "d", "text": "आम"}], "answer": "c"}, {"id": 71, "question": "ना\u0000रयल का बीज \u0000कसके  \u0000ारा फै लता है?", "options": [{"key": "a", "text": "वायु"}, {"key": "b", "text": "जानवर"}, {"key": "c", "text": "जल"}, {"key": "d", "text": "\u0000व\u0000ोट"}], "answer": "c"}, {"id": 72, "question": "हुक या काँट\u0000 वाले बीज सामान्यतः \u0000कसके  \u0000ारा फै लते ह\u0000?", "options": [{"key": "a", "text": "वायु"}, {"key": "b", "text": "जल"}, {"key": "c", "text": "जानवर"}, {"key": "d", "text": "\u0000व\u0000ोट"}], "answer": "c"}, {"id": 73, "question": "पौधे अ\u0000धक संख्या म\u0000 बीज क्य\u0000 उत्पन्न करते ह\u0000?", "options": [{"key": "a", "text": "प्र\u0000तस्पधा\u0000 बढ़ाने के  \u0000लए"}, {"key": "b", "text": "कु छ बीज\u0000 के  जी\u0000वत रहने को सु\u0000न\u0000\u0000त करने के  \u0000लए"}, {"key": "c", "text": "प्रसार रोकने के  \u0000लए"}, {"key": "d", "text": "वृ\u0000द्ध कम करने के  \u0000लए"}], "answer": "b"}, {"id": 74, "question": "", "options": [{"key": "a", "text": "पौधे का प्रजनन \u0000हस्सा है —"}, {"key": "i", "text": "प\u0000ी"}, {"key": "ii", "text": "तना"}, {"key": "iii", "text": "जड़"}, {"key": "iv", "text": "फू ल"}, {"key": "b", "text": "नर और मादा युग्मक\u0000 के  संलयन क\u0000 प्र\u0000\u0000या को कहा जाता है —"}, {"key": "i", "text": "\u0000नषेचन"}, {"key": "ii", "text": "परागण"}, {"key": "iii", "text": "प्रजनन"}, {"key": "iv", "text": "बीज \u0000नमा\u0000ण"}], "answer": "iv"}, {"id": 75, "question": "प\u0000रपक्व अंडाशय बनाता है —", "options": [{"key": "i", "text": "बीज"}, {"key": "ii", "text": "पुंके सर"}, {"key": "iii", "text": "स्त्रीके सर"}, {"key": "iv", "text": "फल"}], "answer": "iv"}, {"id": 76, "question": "बीजाणु पैदा करने वाला जीव है —", "options": [{"key": "i", "text": "गुलाब"}, {"key": "ii", "text": "\u0000ेड मोल्ड"}, {"key": "iii", "text": "आलू"}, {"key": "iv", "text": "अदरक"}], "answer": "ii"}, {"id": 77, "question": "\u0000ायो\u0000फलम इसके  \u0000ारा प्रजनन कर सकता है —", "options": [{"key": "i", "text": "तना"}, {"key": "ii", "text": "प\u0000\u0000याँ"}, {"key": "iii", "text": "जड़\u0000"}, {"key": "iv", "text": "फू ल\nपादप हाम\u0000न एवं पादप प्रजनन — प्रश्न संग्रह Page  15 of  17"}], "answer": "ii"}, {"id": 78, "question": "\u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\nकथन I : परागकण\u0000 क\u0000 कठोर बाहरी परत \u0000जसे बाह्यचोल ( exine ) कहा जाता है, स्पोरोपोले\u0000नन से बनी होती है, जो उच्च\nतापमान और मजबूत अम्ल\u0000 को सहन कर सकती है।\nकथन II : जनन \u0000छद्र ( germ  pores ) बाह्यचोल पर स्पष्ट \u0000छद्र होते ह\u0000 जहाँ स्पोरोपोले\u0000नन अनुप\u0000स्थत होता है।", "options": [{"key": "a", "text": "कथन I  और कथन II  दोन\u0000 सही ह\u0000।"}, {"key": "b", "text": "कथन I  और कथन II  दोन\u0000 गलत ह\u0000।"}, {"key": "c", "text": "कथन I  सही है ले\u0000कन कथन II  गलत है।"}, {"key": "d", "text": "कथन I  गलत है ले\u0000कन कथन II  सही है।"}], "answer": "a"}, {"id": 79, "question": "\u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\nकथन I : परागकण सामान्यतः गोलाकार होते ह\u0000 \u0000जनका \u0000ास लगभग 25–50 माइ\u0000ोमीटर होता है।\nकथन II : परागकण क\u0000 आंत\u0000रक \u0000भ\u0000\u0000, \u0000जसे अंत\u0000ोल ( intine ) कहा जाता है, एक मोट\u0000 और असंतत परत होती है।", "options": [{"key": "a", "text": "कथन I  और कथन II  दोन\u0000 सही ह\u0000।"}, {"key": "b", "text": "कथन I  और कथन II  दोन\u0000 गलत ह\u0000।"}, {"key": "c", "text": "कथन I  सही है ले\u0000कन कथन II  गलत है।"}, {"key": "d", "text": "कथन I  गलत है ले\u0000कन कथन II  सही है।"}], "answer": "c"}, {"id": 80, "question": "\u0000नम्न\u0000ल\u0000खत कथन\u0000 पर \u0000वचार क\u0000\u0000जए:\nकथन I : स्पोरोपोले\u0000नन \u0000ात सबसे प्र\u0000तरोधी काब\u0000\u0000नक पदाथ\u0000 म\u0000 से एक है और इसे नष्ट करने वाला कोई भी एंजाइम अब तक \u0000ात\nनह\u0000 है।\nकथन II : अंत\u0000ोल ( intine ) परागकण\u0000 क\u0000 बाहरी कठोर परत है जो सेल्यूलोज और पे\u0000क्टन से बनी होती है।", "options": [{"key": "a", "text": "कथन I  और कथन II  दोन\u0000 सही ह\u0000।"}, {"key": "b", "text": "कथन I  और कथन II  दोन\u0000 गलत ह\u0000।"}, {"key": "c", "text": "कथन I  सही है ले\u0000कन कथन II  गलत है।"}, {"key": "d", "text": "कथन I  गलत है ले\u0000कन कथन II  सही है।"}], "answer": "c"}];
+let currentIdx = 0;
+let userAnswers = {};
+let seconds = 0;
+let timerInterval = null;
+
+function startStopwatch() {
+  timerInterval = setInterval(() => {
+    seconds++;
+    const hrs = String(Math.floor(seconds / 3600)).padStart(2, '0');
+    const mins = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+    const secs = String(seconds % 60).padStart(2, '0');
+    document.getElementById('stopwatch').textContent = `⏱ ${hrs}:${mins}:${secs}`;
+  }, 1000);
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentIdx];
+  document.getElementById('q-counter').textContent = `प्रश्न ${currentIdx + 1} / ${QUESTIONS.length}`;
+  document.getElementById('q-text').textContent = q.question;
+  const box = document.getElementById('options-box');
+  box.innerHTML = '';
+  q.options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn' + (userAnswers[q.id] === opt.key ? ' selected' : '');
+    btn.innerHTML = `<strong>(${opt.key})</strong> <span>${opt.text}</span>`;
+    btn.onclick = () => {
+      userAnswers[q.id] = opt.key;
+      renderQuestion();
+      renderPalette();
+    };
+    box.appendChild(btn);
+  });
+  renderPalette();
+}
+
+function renderPalette() {
+  const pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  QUESTIONS.forEach((q, idx) => {
+    const b = document.createElement('button');
+    b.className = 'p-btn' + (idx === currentIdx ? ' current' : '') + (userAnswers[q.id] ? ' answered' : '');
+    b.textContent = idx + 1;
+    b.onclick = () => { currentIdx = idx; renderQuestion(); };
+    pal.appendChild(b);
+  });
+}
+
+function prevQ() { if (currentIdx > 0) { currentIdx--; renderQuestion(); } }
+function nextQ() { if (currentIdx < QUESTIONS.length - 1) { currentIdx++; renderQuestion(); } }
+function clearAns() { delete userAnswers[QUESTIONS[currentIdx].id]; renderQuestion(); }
+
+function submitQuiz() {
+  if (!confirm('क्या आप वाकई क्विज़ सबमिट करना चाहते हैं? (Submit Quiz?)')) return;
+  clearInterval(timerInterval);
+  document.getElementById('quiz-view').classList.add('hidden');
+  document.getElementById('result-view').classList.remove('hidden');
+
+  let right = 0, wrong = 0, skipped = 0;
+  const reviewList = document.getElementById('review-list');
+  reviewList.innerHTML = '';
+
+  QUESTIONS.forEach((q, idx) => {
+    const ua = userAnswers[q.id];
+    let statusClass = 'skipped';
+    let statusText = 'छोड़ा गया (Skipped) | 0 अंक';
+
+    if (ua) {
+      if (ua === q.answer) {
+        right++;
+        statusClass = 'right';
+        statusText = '✔ सही उत्तर (+1 अंक)';
+      } else {
+        wrong++;
+        statusClass = 'wrong';
+        statusText = '✘ गलत उत्तर (-0.33 अंक)';
+      }
+    } else {
+      skipped++;
+    }
+
+    const correctOpt = q.options.find(o => o.key === q.answer);
+    const userOpt = q.options.find(o => o.key === ua);
+
+    const div = document.createElement('div');
+    div.className = `review-item ${statusClass}`;
+    div.innerHTML = `
+      <div style="font-weight:700; margin-bottom:6px;">प्रश्न ${idx + 1}: ${statusText}</div>
+      <div style="margin-bottom:8px; white-space:pre-line;">${q.question}</div>
+      <div style="font-size:0.92rem;">
+        <strong>आपका उत्तर:</strong> ${ua ? `(${ua}) ${userOpt ? userOpt.text : ''}` : 'कोई नहीं'}<br/>
+        <strong>सही उत्तर:</strong> (${q.answer}) ${correctOpt ? correctOpt.text : ''}
+      </div>
+    `;
+    reviewList.appendChild(div);
+  });
+
+  const finalScore = (right - (wrong / 3)).toFixed(2);
+  document.getElementById('res-score').textContent = `${finalScore} / ${QUESTIONS.length}`;
+  document.getElementById('res-right').textContent = right;
+  document.getElementById('res-wrong').textContent = wrong;
+  document.getElementById('res-skip').textContent = skipped;
+  document.getElementById('time-taken-msg').textContent = `कुल समय (Time Taken): ${document.getElementById('stopwatch').textContent.replace('⏱ ', '')}`;
+  window.scrollTo(0, 0);
+}
+
+startStopwatch();
+renderQuestion();
+</script>
+</body>
+</html>
